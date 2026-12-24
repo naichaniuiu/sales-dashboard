@@ -4,6 +4,7 @@ import openpyxl
 from datetime import datetime, date
 
 DATA_FILE = 'D:/业绩-认款-欠款 12.23.xlsx'
+REFERENCE_FILE = 'D:/业绩 欠款看板 Q3.xlsx'
 TODAY = datetime(2026, 12, 24)
 Q3_START, Q3_END = datetime(2026, 10, 1), datetime(2026, 12, 31)
 Q3_START_25, Q3_END_25 = datetime(2025, 10, 1), datetime(2025, 12, 31)
@@ -11,6 +12,7 @@ SELLER_EXCLUDE = {'石红银'}
 DEPT_MAP = {'中西部大区','中西大区','华中大区','华中大区（已封存）','西南大区','西南大区（已封存）'}
 
 wb = openpyxl.load_workbook(DATA_FILE, data_only=True, read_only=True)
+wb_ref = openpyxl.load_workbook(REFERENCE_FILE, data_only=True, read_only=True)
 print('SHEETS:', wb.sheetnames)
 
 def sheet_by_kw(kw):
@@ -40,8 +42,8 @@ def parse_date(v):
             pass
     return None
 
-def rows(sheetname):
-    ws = wb[sheetname]
+def rows(sheetname, book=None):
+    ws = (book or wb)[sheetname]
     it = ws.iter_rows(values_only=True)
     headers = None
     for row in it:
@@ -60,7 +62,7 @@ def excluded_seller_dept(r):
     return (seller in SELLER_EXCLUDE) or dept2 == '武汉仓' or sub == '武汉仓'
 
 # 26Q3 业绩（B端过滤）
-name26 = wb.worksheets[1].title
+name26 = wb.worksheets[0].title
 t26, c26 = 0.0, 0
 for r in rows(name26):
     if not in_dept(r):
@@ -77,9 +79,9 @@ for r in rows(name26):
 print(f'26Q3 actual (B端, filtered): {t26:.2f} wan  ({c26} rows)')
 
 # 25Q3 业绩
-name25 = wb.worksheets[0].title
+name25 = next(n for n in wb_ref.sheetnames if '25' in n)
 t25, c25 = 0.0, 0
-for r in rows(name25):
+for r in rows(name25, wb_ref):
     if not in_dept(r):
         continue
     d = parse_date(r.get('业绩日期'))
@@ -124,3 +126,4 @@ print(f'Overdue (>30d): {overdue:.2f} wan')
 print(f'90d+ debt: {d90:.2f} wan')
 print(f'Completion (actual/4040): {t26/4040*100:.1f}%')
 wb.close()
+wb_ref.close()
