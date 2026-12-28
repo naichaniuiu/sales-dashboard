@@ -5,7 +5,7 @@ from datetime import datetime, date
 
 DATA_FILE = 'D:/业绩-认款-欠款  12.25.xlsx'
 REFERENCE_FILE = 'D:/业绩 欠款看板 Q3.xlsx'
-TODAY = datetime(2026, 12, 25)
+TODAY = datetime(2026, 12, 28)
 Q3_START, Q3_END = datetime(2026, 10, 1), datetime(2026, 12, 31)
 Q3_START_25, Q3_END_25 = datetime(2025, 10, 1), datetime(2025, 12, 31)
 SELLER_EXCLUDE = {'石红银'}
