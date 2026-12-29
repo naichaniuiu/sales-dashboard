@@ -3,9 +3,9 @@
 import openpyxl
 from datetime import datetime, date
 
-DATA_FILE = 'D:/业绩-认款-欠款  12.25.xlsx'
+DATA_FILE = 'D:/业绩 欠款看板 Q3.xlsx'
 REFERENCE_FILE = 'D:/业绩 欠款看板 Q3.xlsx'
-TODAY = datetime(2026, 12, 28)
+TODAY = datetime(2026, 12, 29)
 Q3_START, Q3_END = datetime(2026, 10, 1), datetime(2026, 12, 31)
 Q3_START_25, Q3_END_25 = datetime(2025, 10, 1), datetime(2025, 12, 31)
 SELLER_EXCLUDE = {'石红银'}
@@ -62,7 +62,7 @@ def excluded_seller_dept(r):
     return (seller in SELLER_EXCLUDE) or dept2 == '武汉仓' or sub == '武汉仓'
 
 # 26Q3 业绩（B端过滤）
-name26 = wb.worksheets[0].title
+name26 = wb.worksheets[1].title
 t26, c26 = 0.0, 0
 for r in rows(name26):
     if not in_dept(r):
